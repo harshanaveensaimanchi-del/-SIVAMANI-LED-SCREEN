@@ -138,13 +138,33 @@ const AdminDashboard = () => {
                             {leads.length === 0 ? (
                                 <p className="text-gray-400 text-center py-8">No leads found.</p>
                             ) : (
-                                <div className="space-y-4 max-h-[400px] overflow-y-auto">
+                                <div className="space-y-4 max-h-[400px] overflow-y-auto pr-2">
                                     {leads.map((lead) => (
                                         <div key={lead.id} className="border border-gray-100 rounded-lg p-4 hover:bg-gray-50 transition-colors">
-                                            <p className="font-bold text-gray-900">{lead.name}</p>
-                                            <p className="text-sm text-gray-600 mt-1">{lead.phone}</p>
-                                            <p className="text-sm text-gray-500">{lead.address} - {lead.pincode}</p>
-                                            <p className="text-xs text-gray-400 mt-2">{new Date(lead.created_at).toLocaleString()}</p>
+                                            <div className="flex justify-between items-start mb-2">
+                                                <p className="font-bold text-gray-900">{lead.name}</p>
+                                                <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
+                                                    lead.status === 'new' ? 'bg-blue-100 text-blue-800' :
+                                                    lead.status === 'contacted' ? 'bg-yellow-100 text-yellow-800' :
+                                                    'bg-green-100 text-green-800'
+                                                }`}>
+                                                    {lead.status}
+                                                </span>
+                                            </div>
+                                            <p className="text-sm text-gray-600 mb-1">📞 {lead.phone}</p>
+                                            <p className="text-sm text-gray-500 mb-2">📍 {lead.address} - {lead.pincode}</p>
+                                            
+                                            {lead.plan_name && (
+                                                <div className="mb-2">
+                                                    <span className="inline-flex items-center px-2 py-1 rounded bg-gray-100 text-xs font-medium text-gray-800">
+                                                        🎯 Interested in: <span className="font-bold ml-1">{lead.plan_name}</span>
+                                                    </span>
+                                                </div>
+                                            )}
+                                            
+                                            <p className="text-xs text-gray-400 mt-2 border-t border-gray-100 pt-2 text-right">
+                                                {new Date(lead.created_at).toLocaleString()}
+                                            </p>
                                         </div>
                                     ))}
                                 </div>
@@ -162,12 +182,12 @@ const AdminDashboard = () => {
                             {screens.length === 0 ? (
                                 <p className="text-gray-400 text-center py-8">No screens available.</p>
                             ) : (
-                                <div className="space-y-4 max-h-[400px] overflow-y-auto">
+                                <div className="space-y-4 max-h-[400px] overflow-y-auto pr-2">
                                     {screens.map((screen) => (
                                         <div key={screen.id} className="border border-gray-100 rounded-lg p-4 flex justify-between items-center hover:bg-gray-50 transition-colors">
                                             <div>
                                                 <p className="font-bold text-gray-900">{screen.location}</p>
-                                                <p className="text-sm text-gray-600 mt-1">{screen.size} | ₹{screen.price}</p>
+                                                <p className="text-sm text-gray-600 mt-1">{screen.size} | ₹{new Intl.NumberFormat('en-IN').format(screen.price)}</p>
                                             </div>
                                             <span className={`px-3 py-1 rounded-full text-xs font-bold ${
                                                 screen.status === 'Available'
