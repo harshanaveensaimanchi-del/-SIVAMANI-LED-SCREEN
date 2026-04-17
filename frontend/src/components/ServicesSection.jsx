@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import servicesPoster from '../assets/services-poster-final.jpg';
 
@@ -41,19 +42,19 @@ const ServicesSection = () => {
                             ))}
                         </div>
 
-                        <a
-                            href="/contact"
+                        <Link
+                            to="/contact"
                             className="inline-flex items-center gap-2 bg-gray-900 text-white px-8 py-4 rounded-full font-bold text-sm uppercase tracking-wider hover:bg-gray-800 hover:gap-4 transition-all shadow-lg"
                         >
                             Start Campaign <ArrowRight className="w-4 h-4" />
-                        </a>
+                        </Link>
                     </div>
 
                     {/* Right Column: Image */}
                     <div className="order-1 lg:order-2 relative">
                         {/* Decorative Elements */}
-                        <div className="absolute top-0 right-0 w-72 h-72 bg-red-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
-                        <div className="absolute -bottom-8 -left-8 w-72 h-72 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
+                        <div className="absolute top-0 right-0 w-72 h-72 bg-red-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
+                        <div className="absolute -bottom-8 -left-8 w-72 h-72 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
 
                         <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-gray-100 bg-white p-2">
                             <img

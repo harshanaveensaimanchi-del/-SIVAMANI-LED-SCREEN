@@ -1,13 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { fetchPlans } from '../api';
+import { MapPin, Loader2 } from 'lucide-react';
 
 const Locations = () => {
     const [locations, setLocations] = useState([]);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         const loadLocations = async () => {
+            setLoading(true);
             const data = await fetchPlans();
             setLocations(data);
+            setLoading(false);
         };
         loadLocations();
     }, []);
@@ -20,66 +24,68 @@ const Locations = () => {
     };
 
     return (
-        <section className="bg-gray-50 pt-16 pb-8">
-            <div className="max-w-7xl mx-auto px-6">
+        <section className="bg-gray-50 min-h-[60vh]">
+            {/* Page Header */}
+            <div className="bg-[#0a0a0a] py-16 text-center">
+                <h1 className="text-4xl md:text-5xl font-black text-white tracking-tight">
+                    Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-orange-500">Locations</span>
+                </h1>
+                <p className="mt-4 text-gray-400 text-lg max-w-xl mx-auto px-4">
+                    Premium LED screen locations across Markapur. Click any location to view on Google Maps.
+                </p>
+            </div>
 
-                {/* Section Header */}
-                <div className="border-l-4 border-red-600 pl-4 mb-10">
-                    <h2 className="text-3xl font-black text-gray-900">Our Locations</h2>
-                </div>
-
-                <div className="grid gap-6">
-                    {locations.length > 0 ? (
-                        locations.map((loc) => (
+            <div className="max-w-7xl mx-auto px-6 py-12">
+                {loading ? (
+                    <div className="flex flex-col items-center justify-center py-20">
+                        <Loader2 className="w-10 h-10 text-red-600 animate-spin mb-4" />
+                        <p className="text-gray-500 font-medium">Loading locations...</p>
+                    </div>
+                ) : locations.length > 0 ? (
+                    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                        {locations.map((loc) => (
                             <div
                                 key={loc.id}
                                 onClick={() => openMap(loc.location)}
                                 title="Click to view on Google Maps"
-                                className="bg-white rounded-xl p-6 shadow cursor-pointer 
-                                     hover:shadow-lg transition duration-300 max-w-3xl"
+                                className="bg-white rounded-xl p-6 shadow-sm cursor-pointer border border-gray-100
+                                     hover:shadow-lg hover:border-red-100 hover:-translate-y-1 transition-all duration-300"
                             >
-                                <div className="flex items-center gap-5">
-                                    <div className="bg-red-100 p-4 rounded-full flex-shrink-0">
-                                        <svg
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            className="h-6 w-6 text-red-600"
-                                            fill="none"
-                                            viewBox="0 0 24 24"
-                                            stroke="currentColor"
-                                        >
-                                            <path
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                                strokeWidth={2}
-                                                d="M12 11c1.38 0 2.5-1.12 2.5-2.5S13.38 6 12 6 9.5 7.12 9.5 8.5 10.62 11 12 11z"
-                                            />
-                                            <path
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                                strokeWidth={2}
-                                                d="M19 8.5C19 14 12 20 12 20S5 14 5 8.5a7 7 0 1114 0z"
-                                            />
-                                        </svg>
+                                <div className="flex items-start gap-4">
+                                    <div className="bg-red-50 p-3 rounded-xl flex-shrink-0">
+                                        <MapPin className="h-6 w-6 text-red-600" />
                                     </div>
 
-                                    <div>
-                                        <h3 className="text-xl font-semibold text-gray-900">
+                                    <div className="flex-1">
+                                        <h3 className="text-lg font-bold text-gray-900 mb-1">
                                             {loc.location}
                                         </h3>
-                                        <p className="text-gray-600 font-medium">
-                                            Status: <span className={loc.status === 'Available' ? 'text-green-600' : 'text-red-600'}>{loc.status}</span>
+                                        <p className="text-sm font-medium mb-2">
+                                            Status:{' '}
+                                            <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold ${
+                                                loc.status === 'Available'
+                                                    ? 'bg-green-100 text-green-700'
+                                                    : 'bg-red-100 text-red-700'
+                                            }`}>
+                                                {loc.status}
+                                            </span>
                                         </p>
-                                        <p className="text-sm text-gray-500 mt-1">
-                                            Size: {loc.size} | Traffic: {loc.traffic_count}
-                                        </p>
+                                        <div className="flex items-center gap-3 text-sm text-gray-500">
+                                            <span>📐 {loc.size}</span>
+                                            <span>👥 {loc.traffic_count}</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        ))
-                    ) : (
-                        <p className="text-gray-500">Loading locations...</p>
-                    )}
-                </div>
+                        ))}
+                    </div>
+                ) : (
+                    <div className="text-center py-20">
+                        <MapPin className="w-12 h-12 text-gray-300 mx-auto mb-4" />
+                        <p className="text-gray-500 text-lg font-medium">No locations available at the moment.</p>
+                        <p className="text-gray-400 text-sm mt-2">Please check back later or contact us directly.</p>
+                    </div>
+                )}
             </div>
         </section>
     );

@@ -1,4 +1,4 @@
-import { FaWhatsapp } from "react-icons/fa";
+import { MessageCircle } from 'lucide-react';
 
 const WhatsAppFloat = () => {
     return (
@@ -6,11 +6,12 @@ const WhatsAppFloat = () => {
             href="https://wa.me/919866804074"
             target="_blank"
             rel="noopener noreferrer"
-            className="fixed bottom-8 left-8 z-50 flex items-center gap-3 bg-brand-green hover:bg-green-600 text-white px-5 py-3 rounded-full shadow-2xl transition-all hover:scale-105 border border-white/20 animate-bounce"
-            style={{ backgroundColor: '#25D366' }} // Ensure brand color specifically
+            id="whatsapp-float-btn"
+            className="fixed bottom-8 left-8 z-50 flex items-center gap-3 text-white px-5 py-3 rounded-full shadow-2xl transition-all hover:scale-105 border border-white/20 animate-pulse"
+            style={{ backgroundColor: '#25D366' }}
         >
-            <FaWhatsapp size={24} />
-            <span className="font-bold">Contact Us</span>
+            <MessageCircle size={24} />
+            <span className="font-bold hidden sm:inline">Contact Us</span>
         </a>
     );
 };
